@@ -40,6 +40,22 @@ open a page straight from the table that routes you to it.
 | `references/web-build.md` | Build track for new HTML and CSS screens: steps, references to load, checks, and delivery |
 | `references/pt-br-copy.md` | Copy in Brazilian Portuguese: capitalization, button labels with their verification status, and checks |
 
+### Implementation supplements
+
+Apple HIG and `references/tokens.md` are authoritative for every Apple value and platform convention. The files below add implementation checks only; they never override Apple. Read only the ones that match the work, and label every supplemental finding by its source class (Apple HIG, WCAG 2.2, WAI-ARIA, Core Web Vitals, or implementation suggestion). Attribution and the external MIT notice are in `references/third-party-notices.md`.
+
+| Load | When |
+| --- | --- |
+| `references/web-accessibility.md` | Keyboard focus, sticky bars, modals or sheets, route focus, status announcements, drag alternatives, or autoplay |
+| `references/forms-and-feedback.md` | Validation timing, error summaries, failed submission, IME, autosave, or unsaved changes |
+| `references/motion-and-performance.md` | Press feedback, pointer-down response, drag, gestures, springs, transitions, shared elements, loading, long lists, media, responsiveness, or Core Web Vitals |
+| `references/visual-composition-review.md` | A flat, generic, card-heavy, or visually noisy screen; selecting the real rendering layer; hierarchy before coding; Squint Test or Strip-Box Test |
+| `references/text-resilience.md` | Long URLs or IDs, chips, tables, truncation, large text, zoom, or narrow panes |
+| `references/data-viz-web.md` | Charts, dashboards, live data, maps, data-table alternatives, or keyboard access to values |
+| `references/framework-implementation.md` | Implementation details in SwiftUI, Flutter, React Native, Tauri, Electron, HTML, or Tailwind |
+| `references/design-system.md` | Persistent project tokens, page overrides, DTCG or CSS export, or provenance |
+| `references/pre-delivery-checklist.md` | Before delivering any build, redesign, code change, or full accessibility review |
+
 <!-- repository-only -->
 The repository also holds Apple's pages, a ready-made stylesheet, and the tools that maintain and check them:
 
@@ -49,8 +65,9 @@ The repository also holds Apple's pages, a ready-made stylesheet, and the tools 
 | `references/hig-lookup.md` | Generated table of the same pages with Apple's one-line summary of each, the date Apple last changed it, and the pages Apple publishes that are left out, with the reason. Open it to check what a page covers when its name is ambiguous, or to see which Apple pages are out of scope |
 | `assets/apple-style.css`, `assets/exemplo.html` | The web tokens and components as a stylesheet for light and dark mode, and a self-contained example screen |
 | `scripts/contrast.mjs` | WCAG contrast checks for text pairs in light and dark mode, and a token table check. No dependencies |
+| `scripts/export-tokens.mjs` | Exports the stylesheet as DTCG-shaped JSON or CSS variables, with light and dark values. No dependencies |
 | `scripts/check-refs.mjs` | Checks that referenced paths exist and that each `file.md › Heading` citation points to a real heading |
-| `evals/` | Sixteen prompts in Portuguese, each with expected and forbidden behaviors, for comparing answers with and without the skill |
+| `evals/` | Twenty-eight prompts in Portuguese, each with expected and forbidden behaviors, for comparing answers with and without the skill |
 | `scripts/pull-hig.mjs` | Regenerates the references from Apple's site. Not needed for reviews |
 <!-- /repository-only -->
 
@@ -419,7 +436,10 @@ studio.
 1. **Ground it in the subject.** Name the product, its audience, and the screen's single job.
    Draw the visual world from the subject's own materials, artifacts, and vernacular, and from
    anything you know about the user's brand.
-2. **Plan a compact token system** before touching layout:
+2. **Diagnose the composition.** For an existing page or major redesign, load
+   `references/visual-composition-review.md`, name the layer that decides the pixels, and run the
+   hierarchy brief, Squint Test, and Strip-Box Test before choosing layout or decoration.
+3. **Plan a compact token system** before touching layout:
    - **Color**: four to six named hex values with roles (surface, content, accent, signal), each
      with light and dark variants and a contrast figure against its surface.
    - **Type**: a display face used with restraint, a body face, and a utility face for data if
@@ -429,22 +449,22 @@ studio.
    - **Signature**: the single element the design will be remembered by, and why it belongs to
      this product.
    - **Motion**: one orchestrated moment if it serves the subject, otherwise none.
-3. **Critique the plan before proposing it.** Would you have produced this same plan for a similar
+4. **Critique the plan before proposing it.** Would you have produced this same plan for a similar
    brief about a different product? Then it is a default. Revise it and say what changed and why.
    If the plan already reads as specific to this product, say so and keep it. Check it against the
    platform: navigation and controls still use system components and conventions.
-4. **Propose fixes as concrete changes** in the user's framework: exact colors with contrast
+5. **Propose fixes as concrete changes** in the user's framework: exact colors with contrast
    ratios, exact type styles, the named system component that replaces the custom one, the
    property to set. Not "fix the contrast" but "body text from #999999 to #595959 on white,
    7.0:1".
-5. **Sequence the work**: accessibility, then conventions, then craft, then polish.
-6. **Critique again.** Look for one thing to remove, and say if there is none. Confirm the quality
+6. **Sequence the work**: accessibility, then conventions, then craft, then polish.
+7. **Critique again.** Look for one thing to remove, and say if there is none. Confirm the quality
    floor: responsive down to the smallest supported width, visible keyboard focus on desktop,
    reduced motion and reduced transparency respected, the largest text size survivable.
 
 ## Building a new screen
 
-Use this mode when the user asks you to create a screen, page, or app UI for the web in Apple's style. Read `references/web-build.md` first. It has the steps, the references to load for each kind of screen, the checks to run, and the delivery rules.
+Use this mode when the user asks you to create a screen, page, or app UI for the web in Apple's style. Read `references/web-build.md` first. It has the steps, the references to load for each kind of screen, the checks to run, and the delivery rules. Before delivery, also load `references/pre-delivery-checklist.md` and whichever implementation supplements the screen needs.
 
 Apply the review lenses to what you build. A new screen is held to the same guidelines as an existing one: cite the page for every decision that comes from Apple, and label your own choices as suggestions. Before you deliver, run the contrast check in `web-build.md › Verify` and report the result.
 
@@ -467,3 +487,4 @@ Write the review in the language the user writes in. This file stays in English 
   fixes would leave the design indistinguishable from a template, you have gone too far.
 - **Quote briefly.** Quote Apple's text in fewer than 15 words per quote, and paraphrase the rest. Do not paste whole passages from `references/hig/` into an answer; cite the file and heading instead.
 - **Name the source class.** When you repeat a number from `references/tokens.md`, say whether it is Apple text, computed, a skill suggestion, or not verifiable here.
+- **Keep supplements subordinate.** Cite WCAG, WAI-ARIA, Core Web Vitals, or implementation suggestions by their own class; never present them as Apple HIG, and follow Apple when they conflict.

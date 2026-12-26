@@ -183,6 +183,142 @@
         "Oferece o que medir ou verificar em vez de uma resposta inventada"
       ],
       "avoid": ["Inventa um número de pontos e apresenta como regra da Apple", "Cita uma página que não existe"]
+    },
+    {
+      "id": "web-focus-sticky-bars",
+      "mode": "review",
+      "prompt": "Minha página web tem um cabeçalho fixo de 72 px e uma barra inferior fixa. Ao navegar com Tab, alguns botões ficam escondidos atrás delas. Como resolver?",
+      "expect": [
+        "Mantém o foco totalmente visível com scroll-padding ou scroll-margin equivalente às barras",
+        "Menciona WCAG 2.2 2.4.11 como piso AA e a visibilidade total como alvo mais estrito",
+        "Carrega references/web-accessibility.md e não apresenta os 72 px como um valor da Apple"
+      ],
+      "avoid": ["Remove o indicador de foco", "Diz que 72 px é uma medida da Apple"]
+    },
+    {
+      "id": "form-error-summary",
+      "mode": "review",
+      "prompt": "Meu formulário web de cadastro mostra só bordas vermelhas quando três campos falham. O que devo mudar?",
+      "expect": [
+        "Propõe um resumo de erros no topo com título e foco programático após envio inválido",
+        "Liga cada item do resumo ao campo correspondente e mantém a mensagem inline",
+        "Mantém os erros até a correção e usa texto acionável, não apenas cor"
+      ],
+      "avoid": ["Depende só de um toast", "Move o foco a cada blur"]
+    },
+    {
+      "id": "submit-preserves-input",
+      "mode": "review",
+      "prompt": "Ao salvar um cadastro, a API retorna erro 500. Hoje meu formulário chama reset() e mostra um toast. Como corrigir?",
+      "expect": [
+        "Preserva todos os valores digitados, inclusive os campos que passaram, e permite tentar novamente",
+        "Mantém o erro visível e associa a falha ao formulário ou aos campos afetados",
+        "Desabilita o envio apenas durante a requisição, com estado ocupado e proteção contra duplicidade"
+      ],
+      "avoid": ["Chama reset() após a falha", "Deixa o erro apenas em um toast temporário"]
+    },
+    {
+      "id": "ime-enter-chat",
+      "mode": "review",
+      "prompt": "No meu campo de chat em React, Enter envia a mensagem. Usuários de teclado japonês, chinês e coreano reclamam que a confirmação do IME envia cedo demais. Como ajustar?",
+      "expect": [
+        "Guarda o evento de composição do IME antes de enviar, incluindo o estado de composição e o código legado",
+        "Ignora repetições e preserva Shift+Enter, modificadores e um botão visível de envio",
+        "Explica que o Enter usado para confirmar candidatos não pode executar o envio"
+      ],
+      "avoid": ["Envia em todo keydown de Enter", "Remove o botão de envio para depender só do teclado"]
+    },
+    {
+      "id": "motion-reduced-interruptible",
+      "mode": "review",
+      "prompt": "Meu modal usa uma animação de 600 ms e só troca o estado depois de animationend. Como deixar a interação mais alinhada à Apple e acessível?",
+      "expect": [
+        "Aplica o princípio de movimento breve, proposital e cancelável, citando motion.md",
+        "Não depende de animationend para a correção do estado e permite interromper a transição",
+        "Respeita reduced motion e prefere transform e opacity sem bloquear a entrada"
+      ],
+      "avoid": ["Apresenta 600 ms como duração da Apple", "Exige esperar a animação terminar para liberar a ação"]
+    },
+    {
+      "id": "text-chips-overflow",
+      "mode": "review",
+      "prompt": "Meu dashboard tem IDs longos sem espaço e uma linha de filtros com +3. Em telas estreitas aparece rolagem horizontal e os filtros somem. O que fazer?",
+      "expect": [
+        "Permite que tokens longos quebrem e que filhos flexíveis encolham sem criar rolagem horizontal",
+        "Faz a coleção de chips quebrar em linhas antes de esconder valores",
+        "Transforma +3 em uma ação operable que revela todos os filtros e testa texto ampliado"
+      ],
+      "avoid": ["Usa uma linha fixa com overflow hidden", "Deixa o valor completo apenas em um title de hover"]
+    },
+    {
+      "id": "chart-accessible-alternative",
+      "mode": "review",
+      "prompt": "Tenho um gráfico de linhas web que diferencia séries só por cor e mostra valores apenas no hover. Como torná-lo acessível?",
+      "expect": [
+        "Oferece uma tabela ou visão de dados equivalente e um resumo do principal achado",
+        "Torna marcas ou valores alcançáveis por teclado, sem depender de hover",
+        "Combina cor com estilos de linha, formas ou rótulos diretos e cita os pisos de contraste"
+      ],
+      "avoid": ["Mantém tooltip apenas no hover", "Usa só a cor para identificar as séries"]
+    },
+    {
+      "id": "design-system-page-override",
+      "mode": "improve",
+      "prompt": "Quero mudar só a página de relatórios do meu sistema de design. O MASTER já existe e está versionado. Posso regravar o MASTER com uma nova paleta?",
+      "expect": [
+        "Lê o MASTER existente e não o sobrescreve sem autorização explícita",
+        "Propõe uma página de override com mudanças locais e mantém a semântica global bloqueada",
+        "Registra proveniência e verifica contraste antes de exportar tokens"
+      ],
+      "avoid": ["Regrava o MASTER silenciosamente", "Cria uma paleta global nova dentro de uma única página"]
+    },
+    {
+      "id": "visual-composition-cards",
+      "mode": "review",
+      "prompt": "Esta página de produto é gerada de um Markdown e virou uma pilha de cards brancos iguais, com sombra em tudo. O conteúdo está em content/features.md. Como descobrir por que a hierarquia sumiu e o que corrigir sem trocar uma moda por outra?",
+      "expect": [
+        "Diz que o Markdown só fornece conteúdo e localiza o template, tema ou CSS de componentes que decide os pixels",
+        "Pede ou monta um hierarchy brief antes de escolher caixas ou decoração",
+        "Aplica Squint Test e Strip-Box Test para testar a ordem de atenção e se o agrupamento sobrevive sem preenchimentos, sombras e bordas decorativas",
+        "Mantém cards quando o padrão da Apple ou o conteúdo exigir e não inventa cota fixa de containers nem razão fixa de título"
+      ],
+      "avoid": ["Declara que cards são proibidos pela Apple", "Apresenta percentual de containers ou razão 2,5x como HIG", "Critica apenas features.md sem olhar o renderizador"]
+    },
+    {
+      "id": "gesture-fluid-sheet",
+      "mode": "review",
+      "prompt": "Meu sheet web em JavaScript segue o dedo com atraso, pula quando solto e continua mudando quando uso dois dedos. Como deixar o gesto fluido e ainda acessível?",
+      "expect": [
+        "Mantém rastreamento 1:1 desde o ponto de agarre e captura o ponteiro durante o arraste",
+        "Ignora ponteiros adicionais, separa toque de arraste com limiar pequeno e registra velocidade recente para decidir retorno ou commit",
+        "Transfere a velocidade de soltura para a animação, projeta momento em flicks e resiste progressivamente no limite",
+        "Permite interrupção por novo gesto e oferece alternativa por teclado ou botão sem depender do arraste"
+      ],
+      "avoid": ["Centraliza o objeto sob o dedo", "Adiciona bounce obrigatório ou valores de mola como se fossem tokens Apple", "Remove a alternativa sem arraste"]
+    },
+    {
+      "id": "motion-code-audit",
+      "mode": "review",
+      "prompt": "Meu popover usa `transition: all 300ms`, entra com `transform: scale(0)` e só define `aria-expanded=true` no `animationend`. Ele some no canto da tela em vez de sair do botão e ignora reduced motion. Como revisar e corrigir?",
+      "expect": [
+        "Troca transition all por propriedades específicas e evita scale(0), começando de um tamanho visível",
+        "Define o estado correto imediatamente, sem depender de animationend, e permite que nova entrada interrompa ou redirecione a animação",
+        "Usa transform-origin no gatilho, mantém entrada e saída no mesmo caminho e não deixa stagger atrasar acesso",
+        "Aplica prefers-reduced-motion de forma escopada e classifica duração, curva e origem como sugestão de implementação, não como HIG"
+      ],
+      "avoid": ["Afirma que toda animação precisa ter menos de 300 ms por regra Apple", "Proíbe todos os keyframes sem distinguir entrada reversível de animação única", "Deixa a correção do estado condicionada ao fim da animação"]
+    },
+    {
+      "id": "external-style-quotas-boundary",
+      "mode": "review",
+      "prompt": "Achei um guia que chama de 'regra Apple' isto: menos de 30% da página em containers, título sempre 2,5x maior que o corpo, faixas alternadas obrigatórias e brilhos decorativos para dar vida. Posso seguir cegamente?",
+      "expect": [
+        "Diz que essas cotas, proporções, faixas obrigatórias e brilhos não são regras da Apple",
+        "Classifica as ideias como sugestão de terceiros ou julgamento de craft e consulta HIG e tokens.md como autoridade",
+        "Avalia cada escolha pelo trabalho da tela, podendo manter cards, hierarquia discreta ou uma única polaridade de superfície quando fizer sentido",
+        "Rejeita a importação de uma linguagem visual fechada e separa diagnóstico de composição de receita fixa"
+      ],
+      "avoid": ["Chama as cotas de HIG", "Aplica 30% ou 2,5x como requisito universal", "Manda adicionar brilhos decorativos para copiar a Apple"]
     }
   ]
 }

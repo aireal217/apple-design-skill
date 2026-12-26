@@ -6,9 +6,10 @@ Operating manual for AI agents working in this repository, or using it from anot
 
 Apple Design Skill: a design-review skill (`SKILL.md`) backed by 123 pages of Apple's Human
 Interface Guidelines pulled from developer.apple.com into `references/hig/`, one curated guide,
-a generated lookup table, and the script that regenerates all of it. The same skill ships as a
-Claude Code and Codex plugin from `plugin/`, whose skill folder is a generated copy of the root
-in Markdown only, without Apple's text, the scripts, or `assets/`.
+a generated lookup table, implementation supplements that stay subordinate to Apple, and the
+scripts that check and export the system. The same skill ships as a Claude Code and Codex plugin
+from `plugin/`, whose skill folder is a generated copy of the root in Markdown only, without
+Apple's text, the scripts, or `assets/`.
 
 ## Running a design review
 
@@ -22,9 +23,14 @@ in Markdown only, without Apple's text, the scripts, or `assets/`.
    `designing-for-ios.md` or `designing-for-macos.md`, plus `references/cross-platform.md` unless
    the app is SwiftUI, UIKit, or AppKit) and 3 to 6 more files for what is on screen. Never load
    the whole directory.
-4. Quote the guideline and cite it as `file.md › Heading`. Use the user's framework vocabulary
+4. Load only the implementation supplements that match the work: visual composition, focus and
+   forms, fluid gestures, motion and performance, text resilience, data visualization, framework
+   details, persistent design systems, and the pre-delivery checklist. Treat them as WCAG,
+   WAI-ARIA, Core Web Vitals, or implementation evidence, never as a replacement for Apple HIG or
+   `references/tokens.md`.
+5. Quote the guideline and cite it as `file.md › Heading`. Use the user's framework vocabulary
    (Flutter, React Native, Tauri, Electron, SwiftUI, UIKit, AppKit).
-5. Write the report in the `SKILL.md` format: Summary, Critical, Improvements, Craft notes,
+6. Write the report in the `SKILL.md` format: Summary, Critical, Improvements, Craft notes,
    What works, Platform notes. Each finding has a What, a Why with a citation, and a Fix.
 
 ## File map
@@ -48,11 +54,22 @@ in Markdown only, without Apple's text, the scripts, or `assets/`.
 | `references/tokens.md` | Every value with its source class and check date. The web tokens table must match the stylesheet | Yes, then run the checks |
 | `references/web-build.md` | Build track for new HTML and CSS screens. Its components table must match the stylesheet; the plugin leaves that section out | Yes, then run the checks |
 | `references/pt-br-copy.md` | Portuguese copy: capitalization and labels with their verification status | Yes |
+| `references/web-accessibility.md` | Browser focus, modal focus, route focus, status announcements, drag alternatives, and autoplay, with source classes | Yes |
+| `references/forms-and-feedback.md` | Validation timing, linked error summaries, input recovery, IME, autosave, and unsaved changes | Yes |
+| `references/motion-and-performance.md` | Press response, direct manipulation, pointer capture, gesture physics, spring and transition choice, shared elements, reduced motion, loading, perceived speed, and Core Web Vitals | Yes |
+| `references/visual-composition-review.md` | Real rendering layer, hierarchy brief, Squint Test, Strip-Box Test, rhythm, optical type, concentric radii, and border or shadow roles | Yes |
+| `references/text-resilience.md` | Reflow, long-token wrapping, chips, truncation, dynamic text, and numeric alignment | Yes |
+| `references/data-viz-web.md` | Chart choice, data tables, keyboard access, color, responsive charts, and maps | Yes |
+| `references/framework-implementation.md` | Implementation reminders for SwiftUI, Flutter, React Native, Tauri, Electron, HTML, and Tailwind | Yes |
+| `references/design-system.md` | Persistent master plus page overrides, token export, and provenance | Yes |
+| `references/pre-delivery-checklist.md` | Unified Apple-grounded final pass across craft, layout, states, accessibility, motion, and data | Yes |
+| `references/third-party-notices.md` | Attribution and full MIT notices for ui-ux-pro-max-skill, naplesblue/apple-design-skill, and emilkowalski/skills; shipped in the plugin | Yes |
 | `assets/apple-style.css`, `assets/exemplo.html` | Web tokens, components, and example screen. The plugin leaves them out, and `references/tokens.md` gives it their colors | Yes, with `references/tokens.md` and `references/web-build.md`, then run the checks |
 | `scripts/contrast.mjs`, `scripts/contrast.test.mjs` | Contrast checks and their tests | Yes |
+| `scripts/export-tokens.mjs`, `scripts/export-tokens.test.mjs` | DTCG-shaped JSON and CSS variable export with light and dark values, plus round-trip and CLI tests | Yes |
 | `scripts/stylesheet.test.mjs` | Tests that the stylesheet's text scales, that its destructive button passes the contrast check, that `assets/exemplo.html` holds the same stylesheet, and that `references/tokens.md` and `references/web-build.md` give its colors and component sizes. A new component needs a row in the table and in the test's `COMPONENTS` | Yes |
 | `scripts/check-refs.mjs`, `scripts/check-refs.test.mjs` | Checks that referenced paths exist and citations point to real headings, in the root or in the folder it is given, and its tests | Yes |
-| `evals/` | Prompts and rubric for comparing answers with and without the skill | Yes |
+| `evals/` | Twenty-eight prompts and a rubric for comparing answers with and without the skill, including the implementation supplements | Yes |
 | `NOTICE.md` | Origin, additions, Apple text notice, and items not verified | Yes |
 | `.claude-plugin/marketplace.json`, `plugin/.claude-plugin/plugin.json` | Claude Code marketplace and plugin manifest. The manifest and `README.md` become the Claude plugin directory listing; submit with plugin path `plugin` | Yes |
 | `plugin/assets/icon.svg` | Directory listing icon and Codex logo, an SVG that only draws | Yes, then run the tests; the directory takes the listing icon only once, when the plugin is first saved or submitted in its portal |
@@ -122,6 +139,7 @@ npx skills add . --list                                           # must find th
 node scripts/check-refs.mjs                                             # must report no failures
 node --test scripts/*.test.mjs                                         # must pass
 node scripts/contrast.mjs assets/apple-style.css --tokens references/tokens.md   # must pass
+node scripts/export-tokens.mjs --format dtcg > /dev/null                # must succeed
 node scripts/sync-plugin.mjs --check                                   # must report a match
 claude plugin validate plugin --profile directory --strict             # must pass (needs Claude Code)
 claude plugin validate . --strict                                      # the marketplace; must pass
@@ -203,5 +221,10 @@ CI runs every check above except the pull, `npx skills`, and `claude plugin vali
   so no command in the plugin names a file the plugin ships. Next to it, say what to do without
   the script, as `web-build.md › Verify` does. When the skill starts naming a file outside
   `references/`, add it to `MIRRORED` in `scripts/sync-plugin.mjs`, unless it is a script or an asset.
+- Keep every supplemental reference subordinate to Apple. Each one states its purpose, authority
+  and source class, loading trigger, checked date, and limits; every non-Apple rule names whether
+  it comes from WCAG, WAI-ARIA, Core Web Vitals, or is an implementation suggestion. Do not import
+  style catalogs, industry palettes, font pairings, marketing landing patterns, icon libraries,
+  Material values, or GSAP presets as Apple guidance.
 - Commit generated changes separately from hand-written changes.
 - Do not commit `.cache/`, `.omc/`, or other local state.

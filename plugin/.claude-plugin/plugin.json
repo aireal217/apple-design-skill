@@ -1,8 +1,8 @@
 {
   "name": "apple-design",
   "displayName": "Apple Design by lifefarmer",
-  "version": "1.3.5",
-  "description": "Reviews and improves iOS, macOS, and cross-platform UI/UX against Apple's Human Interface Guidelines.",
+  "version": "1.5.0",
+  "description": "Reviews and improves iOS, macOS, and cross-platform UI/UX with Apple HIG, visual-composition diagnostics, fluid interaction checks, and implementation guidance.",
   "author": {
     "name": "lifefarmer",
     "url": "https://github.com/dickwu"
@@ -13,9 +13,13 @@
   "keywords": [
     "apple-hig",
     "design-review",
+    "design-system",
+    "visual-composition",
+    "motion-design",
     "ios",
     "macos",
     "accessibility",
+    "wcag",
     "liquid-glass",
     "flutter",
     "react-native",

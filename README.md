@@ -7,9 +7,13 @@ against 123 HIG pages pulled straight from developer.apple.com, translates Apple
 adds a design-craft lens so the result feels at home on the platform without looking like a
 template. It is an independent project, not affiliated with or endorsed by Apple.
 
-It also includes a web build track, a token table with sources, Brazilian Portuguese copy notes,
-and, in the repository, a contrast checker and evaluation prompts. See [NOTICE.md](NOTICE.md) for where these came
-from, the note on Apple's guideline text, and the items that are not verified here.
+It also includes a web build track, a token table with sources, nine implementation supplements
+for visual composition, web accessibility, forms, fluid interaction and motion, text resilience,
+data visualization, framework details, persistent design systems, and a unified pre-delivery
+checklist, plus Brazilian Portuguese copy notes and, in the repository, a contrast checker, a token
+exporter, and evaluation prompts. Supplemental rules stay subordinate to Apple HIG and label their
+own source class. See [NOTICE.md](NOTICE.md) for where these came from, the note on Apple's
+guideline text, and the items that are not verified here.
 
 ## Install
 
@@ -109,6 +113,8 @@ Ask your agent things like:
 - *"Is my Flutter app ready for iPhone Duo's two displays?"*
 - *"Will my Mac app work on a Mac with a touch display?"*
 - *"This looks generic. Give it a point of view without breaking iOS patterns"*
+- *"Why does this page feel like a stack of identical cards, and which file actually sets the layout?"*
+- *"Make this drag and sheet feel immediate without hard-coding durations or breaking Reduced Motion"*
 - *"How do I do Liquid Glass in React Native?"*
 - *"Check this app icon"*
 - *"Audit this repo for anything App Review would reject in our Apple Pay checkout"*
@@ -125,11 +131,19 @@ The reviewer reads the relevant guideline files before it writes a word, then wo
    keyboard access, motion and transparency settings, with the actual numbers.
 3. **Platform conventions**: tab bars, toolbars, sheets, search, and safe areas on mobile; the
    menu bar, windows, sidebars, shortcuts, and settings on desktop; light and dark everywhere.
-4. **Visual design and craft**: color, type, layout, icons, materials, motion, and then whether
-   the design has a point of view or is one of the three looks that dominate generated UI.
+4. **Visual design, composition, and craft**: color, type, layout, icons, materials, motion,
+   hierarchy before polish, and whether the design has a point of view or is one of the three looks
+   that dominate generated UI. When a screen feels flat, noisy, or over-boxed, the reviewer locates
+   the real rendering layer and uses the Squint Test and Strip-Box Test as diagnostics, not as a
+   ban on cards.
 5. **Interaction**: loading, feedback, alerts, modality, destructive actions, undo, data entry.
 6. **Content and writing**: labels that say what happens, platform-correct capitalization,
    errors and empty states that direct people.
+7. **Implementation quality**: focus not hidden by sticky UI, modal and route focus, recoverable
+   forms and IME, immediate press response, 1:1 drag tracking with pointer capture, interruptible
+   and velocity-aware motion, text reflow, accessible charts and maps, framework hygiene, and
+   reversible design-system updates, each labeled with its WCAG, WAI-ARIA, Core Web Vitals, or
+   implementation-suggestion source class.
 
 Every finding has a What, a Why that cites the guideline file and heading, and a Fix written in
 your framework. Specialized modes cover app icons, accessibility audits, dark mode, Liquid Glass,
@@ -182,6 +196,7 @@ apple-design-skill/
 ├── evals/                       # Evaluation prompts and runner, for maintainers
 ├── scripts/
 │   ├── contrast.mjs             # Checks text contrast and the token table
+│   ├── export-tokens.mjs        # Exports DTCG-shaped JSON or CSS variables
 │   ├── check-refs.mjs           # Checks the skill's paths and citations
 │   ├── pull-hig.mjs             # Re-pulls the guidelines from developer.apple.com
 │   └── sync-plugin.mjs          # Copies the skill into plugin/ as Markdown, without Apple's text
@@ -189,8 +204,18 @@ apple-design-skill/
     ├── hig-lookup.md            # Generated index with Apple's summaries, change dates, and omitted pages
     ├── cross-platform.md        # Apple's names in Flutter, React Native, Tauri, Electron terms
     ├── code-audit.md            # Code patterns for Apple Pay, Liquid Glass, iPhone Duo, and touch on a Mac
+    ├── data-viz-web.md          # Accessible charts, tables, live data, and maps
+    ├── design-system.md         # Persistent master plus page overrides and token export
+    ├── forms-and-feedback.md    # Validation, recovery, IME, autosave, and unsaved changes
+    ├── framework-implementation.md # SwiftUI, Flutter, React Native, Tauri, Electron, HTML, Tailwind
     ├── heritage.md              # Apple's classic principles from the 1980 to 2014 editions
+    ├── motion-and-performance.md # Fluid gestures, springs, transitions, reduced motion, loading, and Core Web Vitals
+    ├── pre-delivery-checklist.md # Unified Apple-grounded final pass
     ├── tokens.md                # Every value the skill gives, with its source and check date
+    ├── text-resilience.md       # Reflow, long tokens, chips, truncation, and numeric alignment
+    ├── third-party-notices.md   # Attribution and MIT notices for supplemental ideas
+    ├── visual-composition-review.md # Rendering layer, hierarchy brief, Squint and Strip-Box diagnostics
+    ├── web-accessibility.md     # Focus, modals, routes, status, drag alternatives, and autoplay
     ├── web-build.md             # Build track for new HTML and CSS screens
     ├── pt-br-copy.md            # Brazilian Portuguese interface copy
     └── hig/                     # 123 generated pages + 1 curated guide
@@ -233,12 +258,13 @@ what the model knows of the guidelines, naming Apple's pages and paraphrasing th
 quoting.
 In build mode, an agent that can run code may write a short contrast calculation of its own.
 
-An install with the skills CLI or by hand has every page on disk, plus three Node scripts. They
+An install with the skills CLI or by hand has every page on disk, plus four task scripts. They
 need no packages, and an agent runs one only when a task calls for it:
 
 | Script | When it runs | What it touches |
 | --- | --- | --- |
 | `scripts/contrast.mjs` | Build mode, before a new web screen is delivered | Reads the stylesheet it is given and `references/tokens.md`. Writes nothing, no network |
+| `scripts/export-tokens.mjs` | When a project needs machine-readable tokens | Reads the stylesheet and writes DTCG-shaped JSON or CSS variables to standard output or a chosen file. No network |
 | `scripts/check-refs.mjs` | When someone checks the skill's own paths and citations | Reads the skill's files. Writes nothing, no network |
 | `scripts/pull-hig.mjs` | When a maintainer refreshes the guidelines | Fetches Apple's public guideline pages from developer.apple.com (about 170 requests), writes `references/hig/` with Apple's text and media descriptions plus `references/hig-lookup.md`, and removes pages Apple retired. With `--cache`, also keeps the raw JSON |
 
@@ -272,12 +298,18 @@ This repository is a fork maintained by [aireal217](https://github.com/aireal217
 [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill). The original author's
 work is credited in [NOTICE.md](NOTICE.md). To support the upstream project, visit
 [GitHub Sponsors](https://github.com/sponsors/dickwu); the Sponsor button at the top of this
-repository leads to the same page.
+repository leads to the same page. The implementation supplements also adapt selected ideas from
+[nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill),
+[naplesblue/apple-design-skill](https://github.com/naplesblue/apple-design-skill), and
+[emilkowalski/skills](https://github.com/emilkowalski/skills), each under its MIT License; the full
+notices are in `references/third-party-notices.md`. The 2026-12-26 review also checked the
+[dickwu fork](https://github.com/dickwu/apple-design-skill) at commit `1a49b22`; this local branch
+already carries later HIG refreshes and web additions, so its files were not overwritten.
 
 ## Origin and license
 
-The skill, the curated guides, the cross-platform notes, and the pull script are released under
-the [MIT License](LICENSE).
+The skill, the curated guides, the cross-platform notes, the implementation supplements, and the
+scripts are released under the [MIT License](LICENSE), with the third-party notice noted above.
 
 The guideline text in `references/hig/` belongs to Apple Inc. and is reproduced from the public
 [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)

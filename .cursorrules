@@ -21,6 +21,10 @@ When reviewing or improving UI/UX designs, follow the Apple HIG based design rev
    references/code-audit.md and cite path:line beside each guideline.
 9. For a retro or classic Mac or iOS look, or to explain why a guideline exists, load
    references/heritage.md. It never overrides a current page in references/hig/.
+10. For visual composition, web focus, forms, fluid gestures, motion, text reflow, charts,
+    framework code, or a persistent design system, load the matching implementation supplement
+    named in SKILL.md. Label its WCAG, WAI-ARIA, Core Web Vitals, or implementation-suggestion
+    evidence separately from Apple HIG.
 
 Trigger this process when the user asks to: review a design, audit UI/UX, check accessibility,
 improve a layout, adapt an app for iPhone Duo or for touch on a Mac, implement Liquid Glass or

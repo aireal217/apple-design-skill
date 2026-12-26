@@ -9,14 +9,17 @@
     {
       "name": "apple-design",
       "source": "./plugin",
-      "description": "Reviews and improves iOS, macOS, and cross-platform UI/UX against Apple's Human Interface Guidelines.",
+      "description": "Reviews and improves iOS, macOS, and cross-platform UI/UX with Apple HIG, visual-composition diagnostics, fluid interaction checks, and implementation guidance.",
       "category": "productivity",
       "keywords": [
         "apple-hig",
         "design-review",
+        "design-system",
+        "visual-composition",
         "ios",
         "macos",
         "accessibility",
+        "wcag",
         "liquid-glass",
         "agent-skills"
       ]
